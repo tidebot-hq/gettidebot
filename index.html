@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebot AI Receptionist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain-spoken, confident, for busy trade owners; no jargon.
+   IDEA: a shop's phone that never stops getting answered, like a tide that keeps coming in.
+   PICTURE: a ringing phone card on a rolling sea of waves, with a caller's job ticket landing beside it.
+   COLOUR and TYPE: deep sea teal dominant, sea-foam support, coral accent; Sora headings, Inter body.
+   LAYOUT: full-width teal hero with the picture, then how it works, what it handles, price, demo call, footer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#061c21);--ink:light-dark(#0b2228,#e6f4f4);--soft:light-dark(#4b6268,#a7c4c6);
+--sea:light-dark(#0b5d6b,#0b4a55);--sea2:light-dark(#0e7484,#0f6070);--foam:light-dark(#d9f2ef,#0d2f35);
+--coral:#ff6a4d;--card:light-dark(#ffffff,#0c2a30);--line:light-dark(#d3e4e4,#1d4148)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px max(5vw,16px);background:var(--sea);color:#fff}
+.logo{font-family:Sora,sans-serif;font-weight:800;font-size:22px;display:flex;align-items:center;gap:10px;text-decoration:none}
+.navcta{font-weight:600;font-size:15px;text-decoration:none;border:2px solid #ffffff99;border-radius:999px;padding:9px 18px}
+.hero{background:var(--sea);color:#fff;padding-top:12px;padding-bottom:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:19px;color:#d6eeee;margin:18px 0 26px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.main{background:var(--coral);color:#fff}
+.btn.ghost{border:2px solid #ffffffaa;color:#fff}
+.btn:focus-visible,.navcta:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
+.note{font-size:14px;color:#bfe0e0;margin-top:14px}
+.pic{position:relative;min-height:360px}
+.pic svg{width:100%;height:auto;display:block}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.step{background:var(--foam);border-radius:18px;padding:24px}
+.step b{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--sea);color:#fff;font-family:Sora;margin-bottom:12px}
+.step p{color:var(--soft);margin-top:8px;font-size:16px}
+.handles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px;margin-top:26px;padding:0;list-style:none}
+.handles li{padding:14px 0 14px 34px;border-bottom:1px solid var(--line);position:relative}
+.handles li::before{content:"";position:absolute;left:0;top:20px;width:18px;height:10px;border-left:3px solid var(--sea2);border-bottom:3px solid var(--sea2);transform:rotate(-45deg)}
+.handles strong{display:block}
+.handles span{color:var(--soft);font-size:15px}
+.pricebox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--foam);border-radius:24px;padding:clamp(24px,4vw,44px)}
+.price{font-family:Sora;font-size:clamp(44px,6vw,64px);font-weight:800;color:var(--sea2);white-space:nowrap}
+.price small{font-size:20px;font-weight:600;color:var(--soft)}
+.perks{margin:14px 0 0;padding-left:20px;color:var(--soft)}
+.demo{background:var(--sea);color:#fff;border-radius:24px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.demo p{color:#d6eeee;margin-top:12px}
+.tries{margin:16px 0 0;padding-left:20px;color:#d6eeee}
+.contact{font-size:15px;color:#d6eeee;margin-top:14px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
+.ringer{transform-origin:330px 170px;animation:ring 2.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.ringer{animation:none}}
+@media(max-width:860px){.hgrid,.pricebox,.demo{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:minmax(0,1fr)}.pic{min-height:0}}
+@media(max-width:600px){.handles{grid-template-columns:minmax(0,1fr)}body{font-size:16px}.hero p.lead{font-size:17px}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top" aria-label="Tidebot home">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="5" width="24" height="18" rx="7" fill="#fff"/><circle cx="11" cy="14" r="2.4" fill="#0b5d6b"/><circle cx="19" cy="14" r="2.4" fill="#0b5d6b"/><path d="M2 27c3-2.5 6-2.5 9 0s6 2.5 9 0 6-2.5 8 0" stroke="#ff6a4d" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+    Tidebot
+  </a>
+  <a class="navcta" href="#demo">Hear the demo</a>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap hgrid">
+    <div>
+      <h1>Never lose a job because you were under a sink.</h1>
+      <p class="lead">Tidebot answers your shop's phone 24/7 in a natural voice, handles emergencies, books the job, and texts you the caller's name, address and problem. Built for plumbing, HVAC and electrical shops.</p>
+      <div class="btns">
+        <a class="btn main" href="https://elevenlabs.io/app/talk-to?agent_id=agent_6501m8tm7z58eqz85jkptq0n8bvh" target="_blank" rel="noopener">Call the demo now</a>
+        <a class="btn ghost" href="#price">See pricing</a>
+      </div>
+      <p class="note">The demo opens in a new tab and uses your microphone. No sign-up.</p>
+    </div>
+    <div class="pic" aria-hidden="true">
+      <svg viewBox="0 0 560 420">
+        <defs>
+          <linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14879a"/><stop offset="1" stop-color="#0a4f5b"/></linearGradient>
+          <linearGradient id="w2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1aa3b3"/><stop offset="1" stop-color="#0c6676"/></linearGradient>
+          <linearGradient id="ph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dff3f1"/></linearGradient>
+        </defs>
+        <circle cx="300" cy="150" r="120" fill="#ffffff10"/>
+        <circle cx="300" cy="150" r="84" fill="#ffffff12"/>
+        <g class="ringer">
+          <rect x="250" y="40" width="160" height="270" rx="28" fill="#06343c" opacity=".35" transform="translate(10 12)"/>
+          <rect x="250" y="40" width="160" height="270" rx="28" fill="url(#ph)"/>
+          <rect x="266" y="70" width="128" height="170" rx="14" fill="#0b5d6b"/>
+          <text x="330" y="104" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#bfe8e6">Incoming call</text>
+          <text x="330" y="130" text-anchor="middle" font-family="Sora,sans-serif" font-weight="700" font-size="17" fill="#fff">Burst pipe</text>
+          <text x="330" y="150" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#bfe8e6">2:14 AM</text>
+          <circle cx="330" cy="200" r="22" fill="#ff6a4d"/>
+          <path d="M321 193c2 7 8 13 15 15l4-4c1-1 2-1 3 0l4 3c1 1 1 2 0 3-3 4-8 4-13 2-7-3-13-9-16-16-2-5-2-10 2-13 1-1 2-1 3 0l3 4c1 1 1 2 0 3z" fill="#fff" transform="translate(-6 -6) scale(1.02)"/>
+          <rect x="312" y="270" width="36" height="6" rx="3" fill="#b5d5d3"/>
+        </g>
+        <path d="M398 92q24-18 48 0" stroke="#ffd166" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M410 70q36-28 72 0" stroke="#ffd166" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
+        <g transform="translate(40 170) rotate(-6)">
+          <rect x="6" y="8" width="190" height="118" rx="14" fill="#06343c" opacity=".3"/>
+          <rect width="190" height="118" rx="14" fill="#fff"/>
+          <rect width="190" height="30" rx="14" fill="#ff6a4d"/><rect y="16" width="190" height="14" fill="#ff6a4d"/>
+          <text x="14" y="20" font-family="Sora,sans-serif" font-weight="700" font-size="13" fill="#fff">New job, sent to you</text>
+          <text x="14" y="52" font-family="Inter,sans-serif" font-size="12" fill="#0b2228">Dana R. · (215) 555‑0142</text>
+          <text x="14" y="72" font-family="Inter,sans-serif" font-size="12" fill="#0b2228">412 Spruce St</text>
+          <text x="14" y="92" font-family="Inter,sans-serif" font-size="12" fill="#0b2228">Burst pipe, kitchen</text>
+          <text x="14" y="110" font-family="Inter,sans-serif" font-weight="600" font-size="12" fill="#0e7484">Emergency · tech dispatched</text>
+        </g>
+        <path d="M0 330c45-26 90-26 140 0s95 26 140 0 95-26 140 0 95 26 140 0v90H0z" fill="url(#w1)"/>
+        <path d="M0 362c45-22 90-22 140 0s95 22 140 0 95-22 140 0 95 22 140 0v58H0z" fill="url(#w2)"/>
+        <path d="M0 395c45-18 90-18 140 0s95 18 140 0 95-18 140 0 95 18 140 0v25H0z" fill="#ffffff22"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="how">
+      <div class="step"><b>1</b><h3>Keep your number</h3><p>Forward unanswered or after-hours calls to Tidebot. Turn it off any time and your phone works like before.</p></div>
+      <div class="step"><b>2</b><h3>Tidebot answers</h3><p>A friendly, natural voice set up with your services, hours, service area and how you handle emergencies.</p></div>
+      <div class="step"><b>3</b><h3>You get the job</h3><p>Every caller's name, number, address and problem lands in your texts or email, ready to dispatch.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>What it handles</h2>
+    <ul class="handles">
+      <li><strong>Emergencies at 2 AM</strong><span>Burst pipes, no heat, sewage backups: safety steps first, then the dispatch details.</span></li>
+      <li><strong>Gas smell calls</strong><span>Tells the caller to get out and call the gas company or 911 before anything else.</span></li>
+      <li><strong>Routine bookings</strong><span>Offers morning or afternoon windows on the day the customer prefers.</span></li>
+      <li><strong>Price questions</strong><span>Never makes up a quote. Explains your diagnostic fee and books the visit.</span></li>
+      <li><strong>"Is this a robot?"</strong><span>Answers honestly that it's your AI assistant, then keeps helping.</span></li>
+      <li><strong>"Can I talk to the owner?"</strong><span>Takes a message and promises a callback, so nothing slips.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="price" style="padding-top:0">
+  <div class="wrap pricebox">
+    <div>
+      <h2>Simple monthly price</h2>
+      <ul class="perks">
+        <li>Set up for your business, tested before it goes live</li>
+        <li>Answers 24/7, including nights and weekends</li>
+        <li>Monthly script tune-ups and a short call report</li>
+        <li>No contract. Cancel any time and keep your number.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="price">$297<small> /month</small></div>
+      <p style="color:var(--soft);margin-top:8px">First 3 shops in the Philadelphia area: <strong style="color:var(--ink)">setup free</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="demo" style="padding-top:0">
+  <div class="wrap demo">
+    <div>
+      <h2>Call it like a customer would</h2>
+      <p>The demo answers as a sample plumbing and HVAC company, Summit Plumbing &amp; Heating. Yours would use your company name, services and hours.</p>
+      <ul class="tries">
+        <li>"A pipe burst under my sink!"</li>
+        <li>"How much for a new water heater?"</li>
+        <li>"Am I talking to a real person?"</li>
+      </ul>
+    </div>
+    <div>
+      <a class="btn main" href="https://elevenlabs.io/app/talk-to?agent_id=agent_6501m8tm7z58eqz85jkptq0n8bvh" target="_blank" rel="noopener">Start the demo call</a>
+      <p class="contact">Want it for your shop? Email <strong>hello@gettidebot.com</strong></p>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-top:22px;padding-bottom:22px">
+  <div class="wrap">
+    <span>Tidebot · AI receptionists for home-service businesses · Philadelphia, PA</span>
+    <span>Summit Plumbing &amp; Heating is a fictional demo company.</span>
+  </div>
+</footer>
+</body>
+</html>
